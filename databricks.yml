@@ -1,0 +1,26 @@
+bundle:
+  name: gx_tutorial
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    default: retail
+  schema:
+    default: bronze
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      host: https://dbc-1abb0fbc-c01e.cloud.databricks.com
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-1abb0fbc-c01e.cloud.databricks.com
+    variables:
+      catalog: retail
+      schema: bronze

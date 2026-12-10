@@ -1,0 +1,15 @@
+resources:
+  jobs:
+    gx_tutorial_job:
+      name: gx_tutorial_dq_validation
+      performance_target: STANDARD
+      tags:
+        project: gx_tutorial
+      tasks:
+        - task_key: run_gx_tutorial
+          notebook_task:
+            notebook_path: ../src/01_great_expectations_tutorial.ipynb
+      schedule:
+        quartz_cron_expression: '0 0 7 * * ?'
+        timezone_id: America/New_York
+        pause_status: PAUSED
